@@ -2,24 +2,20 @@
 import 'package:flutter/material.dart';
 
 class Task extends StatelessWidget {
-  Task({required this.taskId, required this.taskName, required this.taskTime, required this.taskStatus, required this.taskIcon, required this.IconColor, required this.statusColor});
+  Task({required this.taskId, required this.taskName, required this.taskTime, required this.taskStatus, required this.taskIcon, required this.iconColor, required this.statusColor});
   final String taskId;
   final String taskName;
   final String taskTime;
   final IconData taskIcon;
-  final Color IconColor;
+  final Color iconColor;
   final String taskStatus;
   final Color statusColor;
 
   @override
   Widget build(BuildContext context) {
-    //theme settings - for darkmode and lightmode
-    final isDark = MediaQuery.platformBrightnessOf(context) == .dark;
-    final backgroundColor = isDark ? Colors.black54 : Colors.white;
-    final textColor = isDark ? Colors.white : Colors.black;
-
-
     return Card(
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.0)),
       child:
         Padding(padding: const EdgeInsets.all(16),
           child: Row(
@@ -30,9 +26,9 @@ class Task extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(taskId, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Colors.grey)),
+                      Text(taskId, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black38)),
                       SizedBox(height: 8),
-                      Text(taskName, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500, color: Colors.black87)),
+                      Text(taskName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black87)),
                       SizedBox(height: 12),
 
                       Row(
@@ -54,10 +50,10 @@ class Task extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: IconColor.withValues(alpha: 0.20),
+                      color: iconColor.withValues(alpha: 0.20),
                       borderRadius: BorderRadius.circular(10)
                     ),
-                    child: Icon(taskIcon, size: 24, color: IconColor,)
+                    child: Icon(taskIcon, size: 24, color: iconColor,)
                   ),
                   SizedBox(height: 24),
                   Container(
